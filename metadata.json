@@ -1,0 +1,8 @@
+{
+  "name": "IT Project Manager Portfolio",
+  "description": "A professional, executive-style portfolio for a Senior IT Project Manager (PMP) with expertise in GIS, software development, and public sector programs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
