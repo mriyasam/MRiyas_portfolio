@@ -28,6 +28,7 @@ import { EDUCATION_DATA, EXPERIENCE_DATA, PROJECTS_DATA, COMPETENCIES } from './
 import { ProjectCaseStudy } from './types';
 import PmpLogo from './src/components/PmpLogo';
 import AIChatAssistant from './src/components/AIChatAssistant';
+import { Analytics } from '@vercel/analytics/react';
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -815,6 +816,7 @@ export default function App() {
       <Footer />
       {/* Interactive Gemini AI Career Assistant */}
       <AIChatAssistant />
+      <Analytics />
     </div>
   );
 }
