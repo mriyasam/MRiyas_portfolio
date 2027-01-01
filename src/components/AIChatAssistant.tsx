@@ -350,7 +350,7 @@ export const AIChatAssistant: React.FC = () => {
                     Gemini 3.8
                   </span>
                 </div>
-                <p className="text-[10px] text-gray-400 font-medium">PMP® • Technology Project Analysis & Delivery • SDLC & AI</p>
+                <p className="text-[10px] text-gray-400 font-medium">PMP® • Technology Project Analysis & Delivery</p>
               </div>
             </div>
             
