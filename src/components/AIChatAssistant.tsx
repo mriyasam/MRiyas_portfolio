@@ -211,7 +211,7 @@ export const AIChatAssistant: React.FC = () => {
   const [messages, setMessages] = useState<ChatMessage[]>([
     { 
       role: 'assistant', 
-      text: "Hello! I'm Mohamed's Executive Career AI Assistant. Ask me anything about his 15+ years of IT Project Management, PMP® certification, CAD $4M GIS infrastructure program, or current work in AI and software delivery.",
+      text: "Hi, and welcome! Thanks for taking the time to visit Mohamed’s portfolio. I’m his Executive Career AI Assistant.\n\nAsk me anything about his 15+ years of IT project management experience, his credentials, or the projects he’s worked on. I can share how he’s worked across project management, business analysis, QA, and customer success in public-sector GIS, healthcare software, AI, and software delivery.",
       time: 'Just now'
     }
   ]);
