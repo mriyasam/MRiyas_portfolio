@@ -24,7 +24,7 @@ import {
   Calendar,
   DollarSign
 } from 'lucide-react';
-import { EDUCATION_DATA, EXPERIENCE_DATA, PROJECTS_DATA, COMPETENCIES } from './constants';
+import { EDUCATION_DATA, EXPERIENCE_DATA, PROJECTS_DATA, COMPETENCIES, INDEPENDENT_PROJECTS, DIGITAL_STRENGTHS } from './constants';
 import { ProjectCaseStudy } from './types';
 import PmpLogo from './src/components/PmpLogo';
 import AIChatAssistant from './src/components/AIChatAssistant';
@@ -483,6 +483,24 @@ const ProjectsSection = () => {
             <ProjectCard key={project.id} project={project} />
           ))}
         </div>
+
+        <div className="mt-20 border-t border-white/10 pt-12">
+          <div className="mb-8 max-w-2xl">
+            <h3 className="text-2xl sm:text-3xl font-black tracking-tight text-white">Independent Web and Digital Projects</h3>
+            <p className="mt-3 text-sm leading-relaxed text-gray-300">
+              I build and maintain web applications using AI-assisted development, with a focus on responsive design, content management, database integration, hosting, and QA.
+            </p>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2">
+            {INDEPENDENT_PROJECTS.map(({ title, description }) => (
+              <article key={title} className="rounded-3xl border border-white/10 bg-white/5 p-6 sm:p-7">
+                <h4 className="text-lg font-bold tracking-tight text-white">{title}</h4>
+                <p className="mt-2 text-sm leading-relaxed text-gray-300">{description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -561,6 +579,17 @@ const CompetenciesSection = () => {
                 ))}
               </div>
             </div>
+            {DIGITAL_STRENGTHS.map(({ title, description, tools }) => (
+              <div key={title} className="bg-white/5 p-8 rounded-3xl border border-white/5">
+                <h4 className="mb-3 text-xs font-black uppercase tracking-[0.25em] text-lime-400">{title}</h4>
+                <p className="mb-5 text-sm leading-relaxed text-gray-300">{description}</p>
+                <div className="flex flex-wrap gap-2">
+                  {tools.map(tool => (
+                    <span key={tool} className="px-3 py-1.5 bg-black/40 border border-white/10 rounded-xl text-xs font-semibold text-gray-300">{tool}</span>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

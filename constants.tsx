@@ -188,6 +188,43 @@ export const PROJECTS_DATA: ProjectCaseStudy[] = [
   }
 ];
 
+export const INDEPENDENT_PROJECTS = [
+  {
+    title: "Bonjour French",
+    description: "Interactive French-learning platform with structured lessons, multimedia resources, assessments, and progress tracking."
+  },
+  {
+    title: "ComplyTrack",
+    description: "Web application for managing compliance information, automating workflows, and preparing reports."
+  },
+  {
+    title: "Grocery Shopping App",
+    description: "Web application for organizing grocery lists and comparing price information while planning a shop."
+  },
+  {
+    title: "Professional Portfolio",
+    description: "Personal website with an Executive AI Assistant that answers questions about experience, qualifications, skills, and project work."
+  }
+];
+
+export const DIGITAL_STRENGTHS = [
+  {
+    title: "Web Development & Hosting",
+    description: "Website administration, CMS publishing, responsive design, AI-assisted development, and hosting troubleshooting.",
+    tools: ["WordPress", "HTML5", "CSS", "Basic JavaScript", "cPanel", "Domain Management", "DNS & SSL", "GitHub", "Vercel"]
+  },
+  {
+    title: "Content, UX & Business Analysis",
+    description: "Content planning, writing, editing, and publishing. Requirements gathering, functional specifications, wireframes, prototypes, user guides, and training materials.",
+    tools: ["Figma", "MockFlow", "Visio", "Microsoft 365", "Google Workspace"]
+  },
+  {
+    title: "Web QA, Data & Automation",
+    description: "Usability reviews, functional and cross-browser testing, link checks, defect management, user acceptance testing, and workflow automation.",
+    tools: ["Supabase", "SQL", "Excel VBA", "KPI Dashboards", "Scripting"]
+  }
+];
+
 export const COMPETENCIES: Competency[] = [
   { title: "Strategic Project Controls", icon: "clipboard-list" },
   { title: "Stakeholder Engagement", icon: "users" },

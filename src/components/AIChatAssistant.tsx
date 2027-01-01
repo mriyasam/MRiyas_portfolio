@@ -36,11 +36,35 @@ type ChatMessage = {
 
 const RAID_PATTERN = /\braid\b|\br[\s.-]+a[\s.-]+i[\s.-]+d\b|\brisk\s+(?:registers?|logs?|management|mitigation|track(?:ing|ers?))\b|\b(?:project risks?|(?:issues?|assumptions?|dependenc(?:y|ies))\s+(?:registers?|logs?))\b/i;
 const RAID_ANSWER = 'As Project Manager and Business Analyst on a public-sector underground utility GIS program, Mohamed used risk analysis, task trackers, and a master schedule to manage RAID items. The team’s plan had to change when roughly 160,000 input records needed screening for 3,500 target drawings. He revised the work scope and sourced a qualified delivery partner to manage the cost and schedule risk. When client review delays blocked the next workstream, he grouped contracts into batches, piloted the comparison in one area, and started it where the underlying data was already approved. He reviewed daily progress in Google Sheets against the Microsoft Project schedule and used status reports to track approvals and flag delays. The experience records document those practices. They don’t specify whether he consolidated them in a single RAID log.';
-const KNOWN_ORGANIZATION_OR_PROJECT_NAME = /\b(?:naico|cabot|twozan|geographic technolog(?:y|ies) trading|gtt|uae exchange|royal commission|yanbu|madinah|vision 2030|national transformation program|pid[\s:-]*a-t-0089|a-t-0089)\b/i;
+const KNOWN_ORGANIZATION_OR_PROJECT_NAME = /\b(?:naico|cabot|twozan|geographic technolog(?:y|ies) trading|gtt|uae exchange|royal commission|yanbu|madinah|vision 2030|national transformation program|bonjour french|complytrack|grocery shopping app|pid[\s:-]*a-t-0089|a-t-0089)\b/i;
 const REQUESTS_NAMES = /\b(?:(?:who|which company|which organization|who was the client)\s+(?:did he work for|employs him|was his employer)|(?:what|which|list|name|identify|tell me)\b[^?!.]*\b(?:employers?|client names?|project (?:names?|titles?|codes?))\b|(?:what(?:['’]s| was| is) (?:the )?name|name)\s+of\s+(?:his|the|that) (?:company|client|employer|project)|who (?:is|was) (?:his|the) (?:employer|client)|(?:who|which company|which organization|where) (?:does|did) (?:he|mohamed) work(?: for)?)\b/i;
 const PUBLIC_DESCRIPTION_NOTE = 'I can describe Mohamed’s roles and the scope of his work. His experience includes customer success for AI and software initiatives, public-sector utility GIS delivery, and healthcare software for a clinic network.';
 
 const CAREER_ANSWERS = [
+  {
+    matches: /\b(?:bonjour french|language[- ]learning (?:platform|app)|french[- ]learning (?:platform|app))\b/i,
+    text: 'In his independent web development work, Mohamed built an interactive French-learning platform with structured lessons, multimedia resources, assessments, and progress tracking.',
+  },
+  {
+    matches: /\b(?:complytrack|compliance (?:management|reporting) (?:app(?:lication)?|tool|platform)|independent compliance)\b/i,
+    text: 'Mohamed independently developed a web application for organizing compliance information, automating workflows, and supporting reporting.',
+  },
+  {
+    matches: /\b(?:grocery|shopping lists?|price comparis(?:on|ons))\b/i,
+    text: 'Mohamed independently developed a web application for organizing grocery shopping, managing lists, and comparing price information.',
+  },
+  {
+    matches: /\b(?:portfolio (?:site|website|chatbot)|assistant (?:built|integrat(?:ed|ion))|built (?:this|the) (?:portfolio|chatbot))\b/i,
+    text: 'Mohamed built this as an independent portfolio website and integrated an executive chatbot so visitors can ask about his experience, qualifications, skills, and project work.',
+  },
+  {
+    matches: /\b(?:independent (?:web|digital|projects?|software)|personal (?:web|digital|projects?)|side projects?|web apps?|web applications?|web development|ai[- ]assisted development)\b/i,
+    text: 'Mohamed independently developed and maintained web applications in language education, compliance reporting, shopping, and career information. His work combined AI-assisted development, responsive design, CMS publishing, database integration, hosting, and quality assurance.',
+  },
+  {
+    matches: /\b(?:wordpress|c(?:ontent management system|ms)|website administration|web hosting|cpanel|dns|ssl|web(?:site)? troubleshooting|cross[- ]browser|link verification)\b/i,
+    text: 'Mohamed’s web work includes WordPress administration, CMS publishing, responsive HTML and CSS, and basic JavaScript. He has experience with hosting, cPanel, basic domain management, DNS and SSL configuration, and website troubleshooting. His QA work includes functional and cross-browser testing, link verification, defect tracking, and user acceptance testing.',
+  },
   {
     matches: /\b(?:fast[- ]?track(?:ed|ing)?|schedule delays?|review delays?|parallel(?:ize|ized| work)?|lockdown)\b/i,
     text: 'As Project Manager on a public-sector underground utility GIS program, client review delays threatened the start of the topographic comparison. Mohamed grouped the source contracts into batches, sequenced the districts for which approved data was available, and piloted the comparison in one area. That let Task 2 run alongside the remaining Task 1 work while each client section retained its approval role.',
@@ -130,6 +154,7 @@ Guidelines:
 
 const SUGGESTED_QUERIES = [
   "How can I verify Mohamed’s PMP certification?",
+  "What independent web projects has Mohamed built?",
   "What is Mohamed’s experience with RAID logs?",
   "How did Mohamed handle review delays on a utility GIS program?",
   "What is his healthcare software experience?",
@@ -173,7 +198,7 @@ function getPortfolioAnswer(query: string, lastUserQuestion?: string): Pick<Chat
     };
   }
 
-  if (/\b(?:languages?|french|malayalam|hindi|english)\b/i.test(query) && !/\b(?:programming|coding|scripting) languages?\b/i.test(query)) {
+  if (/\b(?:languages?|french|malayalam|hindi|english)\b/i.test(query) && !/\b(?:(?:programming|coding|scripting) languages?|(?:french|language)[- ]learning|bonjour french)\b/i.test(query)) {
     return { text: `Mohamed’s language proficiency is ${PORTFOLIO_LANGUAGES}.` };
   }
 
