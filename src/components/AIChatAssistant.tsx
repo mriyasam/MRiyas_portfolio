@@ -19,6 +19,12 @@ import PmpLogo from './PmpLogo';
 
 const PMP_CREDENTIAL_ID = '2242877';
 const PMI_REGISTRY_URL = 'https://www.pmi.org/certifications/certification-resources/registry';
+const PMP_REGISTRY_FIELDS = [
+  'Country / Region: India',
+  'Certification: PMP',
+  'First Name: Mohamed Riyas',
+  'Last Name: Alavakkattu Mohammed',
+];
 const PORTFOLIO_LANGUAGES = 'English (Fluent), Malayalam (Native), Hindi (Fluent), and French (Beginner)';
 
 type ChatMessage = {
@@ -28,7 +34,38 @@ type ChatMessage = {
   link?: { href: string; label: string };
 };
 
-// Comprehensive Knowledge Base for fallback and prompt enhancement
+const CAREER_ANSWERS = [
+  {
+    matches: /\b(?:fast[- ]?track(?:ed|ing)?|schedule delays?|review delays?|parallel(?:ize|ized| work)?|lockdown)\b/i,
+    text: 'On the Yanbu utility GIS project, client review delays threatened the start of the topographic comparison. Mohamed grouped the source contracts into batches, sequenced the districts for which approved data was available, and piloted the comparison in one area. That let Task 2 run alongside the remaining Task 1 work while each client section retained its approval role.',
+  },
+  {
+    matches: /\b(?:stakeholder(?:s| management| engagement)?|data shar(?:e|ing)|conflicting priorities|competing priorities)\b/i,
+    text: 'In Madinah, Mohamed coordinated the municipality and water, electricity, and telecom organizations on a shared spatial data platform. He worked with client leaders to resolve conflicting data-sharing priorities and show each organization the benefits of sharing selected datasets. In Yanbu, he aligned the Survey, GIS, and Engineering teams on deliverable scope, review responsibilities, and reporting.',
+  },
+  {
+    matches: /\b(?:change control|scope creep|scope change|change management)\b/i,
+    text: 'Mohamed uses an agreed scope and acceptance criteria to assess change requests. He documents the impact on schedule, budget, and billing, then takes the request to the appropriate client and management approvers or Change Control Board. On the Yanbu project, he used the contractual scope to clarify which attributes would be updated from newly converted drawings.',
+  },
+  {
+    matches: /\b(?:healthcare|medical clinics?|patient records?|epr|legacy systems?)\b/i,
+    text: 'At Naico IT Services, Mohamed gathered requirements onsite in the UAE for a clinic network’s electronic patient records system. He documented workflows for appointments, consultations, digitization, archiving, and retrieval. He also worked with the delivery team on legacy database and web-service integration and supported user acceptance testing.',
+  },
+  {
+    matches: /\b(?:software testing|qa|test cases?|defect (?:tracking|management)|stlc|bugzilla)\b/i,
+    text: 'Mohamed started in software testing and progressed into QA and delivery leadership. His hands-on work included reviewing requirements, preparing test cases and data, running functional and integration tests, triaging defects, and retesting fixes. He later planned QA engagements and coordinated delivery and results with overseas clients.',
+  },
+  {
+    matches: /\b(?:ms project|microsoft project|jira|smartsheet|rally|asana|excel|google sheets|dashboards?|deliverable tracking|track(?:ed|ing)? (?:project )?(?:deliverables|progress))\b/i,
+    text: 'Mohamed used Microsoft Project for scheduling, dependency sequencing, and resource loading. At Twozan, he compared daily progress in spreadsheet dashboards against the master schedule. He also used Jira and Smartsheet at Naico, Rally at GTT, and Asana at Twozan for project tracking.',
+  },
+  {
+    matches: /\b50\s*%|\b(?:cost savings?|budget savings?|outsourc(?:e|ed|ing)|vendor selection)\b/i,
+    text: 'At Yanbu, Mohamed rewrote the scope to account for screening roughly 160,000 records for 3,500 target drawings. He contacted more than ten potential providers and selected an experienced, qualified partner in India. That reduced costs by approximately 50% on the first two tasks, drawing conversion and topographic comparison.',
+  },
+];
+
+// Portfolio facts used for Gemini and direct answers
 const MOHAMED_KNOWLEDGE_SYSTEM_PROMPT = `
 You are the Executive AI Career Assistant for Mohamed Riyas, PMP®.
 Your tone is articulate, executive, precise, and highly professional.
@@ -58,11 +95,13 @@ Key Facts about Mohamed Riyas:
   - Bachelor of Technology in IT, Mahatma Gandhi University, Kerala, India (Dec 2000 – Apr 2004).
   - Principles of Accounting, Royal Roads University (2022).
 • Certifications:
-  - Project Management Professional (PMP®), Project Management Institute (PMI) (Certified 2018). Credential ID: ${PMP_CREDENTIAL_ID}. Verify via the PMI Certification Registry (${PMI_REGISTRY_URL}) by searching for the credential holder's name and country or region.
+  - Project Management Professional (PMP®), Project Management Institute (PMI) (Certified 2018). Credential ID: ${PMP_CREDENTIAL_ID}. Verify via the PMI Certification Registry (${PMI_REGISTRY_URL}). Search fields: ${PMP_REGISTRY_FIELDS.join('; ')}.
   - Certified Software Test Professional (CSTP), STC Kochi (2004).
   - AI Tools Workshop by Be10X (2026).
   - First Aid Certified, Alert First Aid Inc. (Valid to Apr 2027).
 • Languages: ${PORTFOLIO_LANGUAGES}.
+• Detailed career examples:
+${CAREER_ANSWERS.map(({ text }) => `  - ${text}`).join('\n')}
 • Volunteering & Values:
   - "Be My Eyes" volunteer for blind and low-vision individuals since July 2021.
   - Blood donation volunteer (IMA Cochin blood bank and Canadian donor clinics).
@@ -72,13 +111,15 @@ Key Facts about Mohamed Riyas:
 
 Guidelines:
 1. Always be professional, concise, and structured.
-2. Quote specific metrics: CAD $4M / 12M SAR, 30+ team members, 160k records, 50% budget savings, 15+ years experience.
+2. Use relevant metrics where supported: CAD $4M / 12M SAR for the Yanbu project, up to 30 onsite team members, roughly 160,000 input records, and approximately 50% savings on the first two tasks.
 3. If an inquiry is about interview scheduling, hiring, or specific contract rates, provide his direct email m@mriyas.com and LinkedIn.
 4. Use the supplied portfolio facts for credential details. Never invent IDs, verification links, or certification status.
 `;
 
 const SUGGESTED_QUERIES = [
   "How can I verify Mohamed’s PMP certification?",
+  "How did Mohamed handle review delays at Yanbu?",
+  "What is his healthcare software experience?",
   "What languages does Mohamed speak?",
   "What is Mohamed’s educational background?",
   "Tell me about his CAD $4M GIS project",
@@ -104,7 +145,7 @@ function getPortfolioAnswer(query: string, lastUserQuestion?: string): Pick<Chat
     (refersToPmp || (!mentionsOtherCertification && (asksForCredentialId || (followsPmpQuestion && (credentialPattern.test(query) || asksForFollowUpId)))))
   )) {
     return {
-      text: `Mohamed Riyas’s Project Management Professional (PMP®) credential ID is ${PMP_CREDENTIAL_ID}. To verify it, open the PMI Certification Registry, select Project Management Professional (PMP®), and search for Mohamed Riyas under the country or region where his credential is listed.`,
+      text: `Mohamed Riyas’s PMP® credential ID is ${PMP_CREDENTIAL_ID}. Open the PMI Certification Registry, enter these details, and select Search.\n\n${PMP_REGISTRY_FIELDS.join('\n')}`,
       link: { href: PMI_REGISTRY_URL, label: 'Open the PMI Certification Registry' },
     };
   }
@@ -116,13 +157,16 @@ function getPortfolioAnswer(query: string, lastUserQuestion?: string): Pick<Chat
   if (/\b(?:education|educational|degrees?|universit(?:y|ies)|royal roads|where did (?:he|mohamed) study)\b/i.test(query)) {
     return { text: 'Mohamed holds a Master of Global Management from Royal Roads University in Victoria, British Columbia, and a Bachelor of Technology in Information Technology from Mahatma Gandhi University in Kerala, India.' };
   }
+
+  const careerAnswer = CAREER_ANSWERS.find(({ matches }) => matches.test(query));
+  return careerAnswer ? { text: careerAnswer.text } : undefined;
 }
 
 // Fallback intelligent answer lookup if offline or API key is not yet set
 function getOfflineAnswer(query: string): string {
   const q = query.toLowerCase();
   if (q.includes("gis") || q.includes("4m") || q.includes("twozan") || q.includes("12m") || q.includes("yanbu")) {
-    return "Mohamed led a CAD $4M (12M SAR) underground utility GIS enhancement program for the Royal Commission at Yanbu under Saudi Arabia's Vision 2030 National Transformation Program. He oversaw 30+ cross-functional personnel, processed 160k+ engineering records across 150 contracts into 3,500 target drawings, and mapped 13 utility networks (water, power, sanitary, telecom, fiber). He delivered the project on time and within budget, cutting costs on Tasks 1 & 2 by 50% through strategic partner selection, and received the 2022 Best Performer Award.";
+    return "Mohamed led a CAD $4M (12M SAR) underground utility GIS enhancement program for the Royal Commission at Yanbu under Saudi Arabia's Vision 2030 National Transformation Program. He led up to 30 onsite personnel, processed 160k+ engineering records across 150 contracts into 3,500 target drawings, and mapped 13 utility networks (water, power, sanitary, telecom, fiber). He delivered the project on time and within budget, cutting costs on Tasks 1 & 2 by 50% through strategic partner selection, and received the 2022 Best Performer Award.";
   }
   if (q.includes("pmp") || q.includes("methodolog") || q.includes("agile") || q.includes("scrum") || q.includes("certif")) {
     return "Mohamed has been PMP® certified through the Project Management Institute (PMI) since 2018. He brings deep experience across Agile, Scrum, Waterfall, and hybrid delivery frameworks. Over his 15+ year career, he has led sprint planning, burndown tracking, earned value management, risk registers, and formal Change Control Board (CCB) processes across multi-million dollar initiatives.";
@@ -130,8 +174,8 @@ function getOfflineAnswer(query: string): string {
   if (q.includes("role") || q.includes("target") || q.includes("canada") || q.includes("hire") || q.includes("job")) {
     return "Mohamed is actively open to opportunities across Canada (local Edmonton, hybrid, or remote) with core focus on: Project Manager | Customer Success Leader | Business Analyst | Digital Transformation & Software Delivery, as well as PMO Lead and Project Coordinator roles. You can reach him directly at m@mriyas.com or (778) 350-3044.";
   }
-  if (q.includes("saving") || q.includes("50%") || q.includes("budget") || q.includes("cost")) {
-    return "On the Royal Commission at Yanbu GIS program, Tasks 1 & 2 were originally budgeted for 1.5 million SAR. When faced with an unexpected surge of 160,000+ input records, Mohamed drafted an expanded Statement of Work, vetted proposals from 10+ global vendors, and selected a qualified certified partner in India. This delivered Tasks 1 & 2 for approximately 850k SAR—generating a 50% budget saving with verified quality and zero milestone delays.";
+  if (q.includes("saving") || q.includes("budget") || q.includes("cost")) {
+    return "On the Yanbu GIS project, Mohamed tracked costs and progress against the project plan. The first two tasks saw approximately 50% savings through qualified partner selection. The overall project was delivered within budget.";
   }
   if (q.includes("ai") || q.includes("medtech") || q.includes("software") || q.includes("cabot") || q.includes("naico")) {
     return "Mohamed currently serves as Customer Success Manager at Naico Tech Inc. in Edmonton (Jan 2026–Present), leading client discovery, MVP planning, and tool automation for AI and digital transformation. Previously at Cabot Technology Solutions Canada, he served as Business Relations Manager leading pre-sales, solution scoping, and delivery continuity for AI, SaaS, and MedTech solutions across North America. He also has 9 years of custom software delivery and EPR healthcare systems experience at Naico IT Services.";
@@ -344,7 +388,7 @@ export const AIChatAssistant: React.FC = () => {
                         : 'bg-zinc-900 border border-white/10 text-gray-200 rounded-tl-none shadow-sm'
                     }`}
                   >
-                    {m.text}
+                    <span className="whitespace-pre-line">{m.text}</span>
                     {m.link && (
                       <a
                         href={m.link.href}
