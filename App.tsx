@@ -127,7 +127,10 @@ const Hero = () => {
             {/* Main Name Heading with PMP Logo directly next to name */}
             <div className="flex items-center gap-6 sm:gap-8 mb-8 flex-wrap">
               <h1 className="text-[clamp(2.75rem,11.25vw,3.75rem)] sm:text-7xl md:text-[100px] lg:text-[105px] font-black leading-[0.88] tracking-tighter animate-in fade-in slide-in-from-left-4 duration-700 delay-100">
-                MOHAMED
+                MOHAMED <br />
+                <span className="text-transparent border-text stroke-white" style={{ WebkitTextStroke: '1px rgba(255,255,255,0.35)' }}>
+                  RIYAS
+                </span>
               </h1>
 
               {/* PMP Logo next to name at the top */}
