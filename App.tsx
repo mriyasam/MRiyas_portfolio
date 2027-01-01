@@ -216,7 +216,7 @@ const Hero = () => {
               </div>
               <span className="text-5xl sm:text-6xl font-black text-lime-400 mb-2 block tracking-tight">15+</span>
               <span className="text-xs uppercase tracking-[0.25em] font-bold text-gray-300">Years of Strategic <br/>Delivery Leadership</span>
-              <p className="text-xs text-gray-500 mt-4 leading-relaxed">Canada, U.S., Saudi Arabia & India across custom software, GIS, healthcare and enterprise programs.</p>
+              <p className="text-xs text-gray-500 mt-4 leading-relaxed">Canada, U.S., Middle East & India across custom software, GIS, healthcare and enterprise programs.</p>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
