@@ -17,6 +17,17 @@ import {
 import { GoogleGenAI } from "@google/genai";
 import PmpLogo from './PmpLogo';
 
+const PMP_CREDENTIAL_ID = '2242877';
+const PMI_REGISTRY_URL = 'https://www.pmi.org/certifications/certification-resources/registry';
+const PORTFOLIO_LANGUAGES = 'English (Fluent), Malayalam (Native), Hindi (Fluent), and French (Beginner)';
+
+type ChatMessage = {
+  role: 'user' | 'assistant';
+  text: string;
+  time?: string;
+  link?: { href: string; label: string };
+};
+
 // Comprehensive Knowledge Base for fallback and prompt enhancement
 const MOHAMED_KNOWLEDGE_SYSTEM_PROMPT = `
 You are the Executive AI Career Assistant for Mohamed Riyas, PMP®.
@@ -47,10 +58,11 @@ Key Facts about Mohamed Riyas:
   - Bachelor of Technology in IT, Mahatma Gandhi University, Kerala, India (Dec 2000 – Apr 2004).
   - Principles of Accounting, Royal Roads University (2022).
 • Certifications:
-  - Project Management Professional (PMP®), Project Management Institute (PMI) (Certified 2018).
+  - Project Management Professional (PMP®), Project Management Institute (PMI) (Certified 2018). Credential ID: ${PMP_CREDENTIAL_ID}. Verify via the PMI Certification Registry (${PMI_REGISTRY_URL}) by searching for the credential holder's name and country or region.
   - Certified Software Test Professional (CSTP), STC Kochi (2004).
   - AI Tools Workshop by Be10X (2026).
   - First Aid Certified, Alert First Aid Inc. (Valid to Apr 2027).
+• Languages: ${PORTFOLIO_LANGUAGES}.
 • Volunteering & Values:
   - "Be My Eyes" volunteer for blind and low-vision individuals since July 2021.
   - Blood donation volunteer (IMA Cochin blood bank and Canadian donor clinics).
@@ -62,15 +74,49 @@ Guidelines:
 1. Always be professional, concise, and structured.
 2. Quote specific metrics: CAD $4M / 12M SAR, 30+ team members, 160k records, 50% budget savings, 15+ years experience.
 3. If an inquiry is about interview scheduling, hiring, or specific contract rates, provide his direct email m@mriyas.com and LinkedIn.
+4. Use the supplied portfolio facts for credential details. Never invent IDs, verification links, or certification status.
 `;
 
 const SUGGESTED_QUERIES = [
+  "How can I verify Mohamed’s PMP certification?",
+  "What languages does Mohamed speak?",
+  "What is Mohamed’s educational background?",
   "Tell me about his CAD $4M GIS project",
   "What is Mohamed's PMP & methodology background?",
   "What roles is Mohamed targeting in Canada?",
   "How did he achieve 50% cost savings at Twozan?",
   "Explain his AI and software delivery experience"
 ];
+
+function getPortfolioAnswer(query: string, lastUserQuestion?: string): Pick<ChatMessage, 'text' | 'link'> | undefined {
+  const pmpPattern = /\b(?:pmp|pmi|project management professional)\b/i;
+  const credentialPattern = /\b(?:certifications?|certificates?|credentials?)\b/i;
+  const verificationPattern = /\b(?:id|number|verify|verified|verification|validate|confirm|check|proof|link|registry|badge|look\s*up)\b/i;
+  const refersToPmp = pmpPattern.test(query);
+  const followsPmpQuestion = !!lastUserQuestion && pmpPattern.test(lastUserQuestion);
+  const asksForCredentialId = /\b(?:certification|certificate|credential)\s+(?:id|number)\b/i.test(query);
+  const asksForFollowUpId = /^\s*(?:(?:and|what(?:['’]s| is)|can (?:i|you) (?:get|share))\s+)?(?:(?:the|his|its|that)\s+)?(?:id|number|verification link|link)\s*[?.!]*$/i.test(query);
+  const asksForPmpCertificate = refersToPmp && /\bcertificate\b/i.test(query);
+  const mentionsOtherCertification = /\b(?:capm|cstp|first aid|software test(?:ing)? professional|be10x)\b/i.test(query);
+
+  if (asksForPmpCertificate || (
+    verificationPattern.test(query) &&
+    (refersToPmp || (!mentionsOtherCertification && (asksForCredentialId || (followsPmpQuestion && (credentialPattern.test(query) || asksForFollowUpId)))))
+  )) {
+    return {
+      text: `Mohamed Riyas’s Project Management Professional (PMP®) credential ID is ${PMP_CREDENTIAL_ID}. To verify it, open the PMI Certification Registry, select Project Management Professional (PMP®), and search for Mohamed Riyas under the country or region where his credential is listed.`,
+      link: { href: PMI_REGISTRY_URL, label: 'Open the PMI Certification Registry' },
+    };
+  }
+
+  if (/\b(?:languages?|french|malayalam|hindi|english)\b/i.test(query) && !/\b(?:programming|coding|scripting) languages?\b/i.test(query)) {
+    return { text: `Mohamed’s language proficiency is ${PORTFOLIO_LANGUAGES}.` };
+  }
+
+  if (/\b(?:education|educational|degrees?|universit(?:y|ies)|royal roads|where did (?:he|mohamed) study)\b/i.test(query)) {
+    return { text: 'Mohamed holds a Master of Global Management from Royal Roads University in Victoria, British Columbia, and a Bachelor of Technology in Information Technology from Mahatma Gandhi University in Kerala, India.' };
+  }
+}
 
 // Fallback intelligent answer lookup if offline or API key is not yet set
 function getOfflineAnswer(query: string): string {
@@ -96,7 +142,7 @@ function getOfflineAnswer(query: string): string {
 export const AIChatAssistant: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
-  const [messages, setMessages] = useState<Array<{ role: 'user' | 'assistant'; text: string; time?: string }>>([
+  const [messages, setMessages] = useState<ChatMessage[]>([
     { 
       role: 'assistant', 
       text: "Hello! I'm Mohamed's Executive Career AI Assistant. Ask me anything about his 15+ years of IT Project Management, PMP® certification, CAD $4M GIS infrastructure program, or current work in AI and software delivery.",
@@ -135,6 +181,13 @@ export const AIChatAssistant: React.FC = () => {
     setInput('');
     const userTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     setMessages(prev => [...prev, { role: 'user', text: textToSend, time: userTime }]);
+    const lastUserQuestion = [...messages].reverse().find(message => message.role === 'user')?.text;
+    const portfolioAnswer = getPortfolioAnswer(textToSend, lastUserQuestion);
+    if (portfolioAnswer) {
+      setMessages(prev => [...prev, { role: 'assistant', ...portfolioAnswer, time: userTime }]);
+      return;
+    }
+
     setIsLoading(true);
 
     try {
@@ -292,6 +345,17 @@ export const AIChatAssistant: React.FC = () => {
                     }`}
                   >
                     {m.text}
+                    {m.link && (
+                      <a
+                        href={m.link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-2 inline-flex items-center gap-1.5 text-lime-400 underline underline-offset-2 hover:text-lime-300"
+                      >
+                        {m.link.label}
+                        <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
                   {m.time && (
                     <span className={`text-[9px] text-gray-500 px-1 ${m.role === 'user' ? 'text-right' : 'text-left'}`}>
