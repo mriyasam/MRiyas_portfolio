@@ -662,7 +662,7 @@ const ValuesSection = () => {
           <div className="mt-16 flex flex-wrap gap-8 text-xs font-bold uppercase tracking-[0.25em] text-gray-400">
             <div className="flex items-center gap-2.5">
               <Globe className="w-4 h-4 text-lime-400" /> 
-              <span>Languages: English (Fluent), Malayalam (Native), Hindi (Fluent)</span>
+              <span>Languages: English (Fluent), Malayalam (Native), Hindi (Fluent), French (Beginner)</span>
             </div>
           </div>
         </div>
