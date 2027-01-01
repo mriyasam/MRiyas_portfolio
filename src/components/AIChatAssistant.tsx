@@ -338,23 +338,23 @@ export const AIChatAssistant: React.FC = () => {
           }`}
         >
           {/* Header */}
-          <div className="bg-gradient-to-r from-zinc-900 via-zinc-800 to-zinc-900 px-5 py-4 border-b border-white/10 flex justify-between items-center text-white">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-lime-400 text-black flex items-center justify-center font-black">
+          <div className="bg-gradient-to-r from-zinc-900 via-zinc-800 to-zinc-900 px-5 py-4 border-b border-white/10 flex items-center justify-between gap-2 text-white">
+            <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+              <div className="w-9 h-9 shrink-0 rounded-xl bg-lime-400 text-black flex items-center justify-center font-black">
                 <Sparkles className="w-5 h-5" />
               </div>
               <div>
-                <div className="flex items-center gap-2">
-                  <h3 className="font-black text-sm uppercase tracking-wider text-white">Mohamed's Career AI</h3>
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <h3 className="font-black text-sm uppercase tracking-wider text-white">Mohamed's Executive AI Assistant</h3>
                   <span className="px-2 py-0.5 rounded-full bg-lime-400/20 border border-lime-400/40 text-[9px] font-black text-lime-400 uppercase tracking-widest">
                     Gemini 3.8
                   </span>
                 </div>
-                <p className="text-[10px] text-gray-400 font-medium">PMP® • CAD $4M Programs • AI & SDLC</p>
+                <p className="text-[10px] text-gray-400 font-medium">PMP® • Software and Technology Project Delivery • SDLC & AI</p>
               </div>
             </div>
             
-            <div className="flex items-center gap-1">
+            <div className="flex shrink-0 items-center gap-1">
               <button 
                 onClick={handleClear}
                 title="Reset conversation"
