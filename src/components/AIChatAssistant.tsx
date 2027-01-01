@@ -34,22 +34,28 @@ type ChatMessage = {
   link?: { href: string; label: string };
 };
 
+const RAID_PATTERN = /\braid\b|\br[\s.-]+a[\s.-]+i[\s.-]+d\b|\brisk\s+(?:registers?|logs?|management|mitigation|track(?:ing|ers?))\b|\b(?:project risks?|(?:issues?|assumptions?|dependenc(?:y|ies))\s+(?:registers?|logs?))\b/i;
+const RAID_ANSWER = 'As Project Manager and Business Analyst on a public-sector underground utility GIS program, Mohamed used risk analysis, task trackers, and a master schedule to manage RAID items. The team’s plan had to change when roughly 160,000 input records needed screening for 3,500 target drawings. He revised the work scope and sourced a qualified delivery partner to manage the cost and schedule risk. When client review delays blocked the next workstream, he grouped contracts into batches, piloted the comparison in one area, and started it where the underlying data was already approved. He reviewed daily progress in Google Sheets against the Microsoft Project schedule and used status reports to track approvals and flag delays. The experience records document those practices. They don’t specify whether he consolidated them in a single RAID log.';
+const KNOWN_ORGANIZATION_OR_PROJECT_NAME = /\b(?:naico|cabot|twozan|geographic technolog(?:y|ies) trading|gtt|uae exchange|royal commission|yanbu|madinah|vision 2030|national transformation program|pid[\s:-]*a-t-0089|a-t-0089)\b/i;
+const REQUESTS_NAMES = /\b(?:(?:who|which company|which organization|who was the client)\s+(?:did he work for|employs him|was his employer)|(?:what|which|list|name|identify|tell me)\b[^?!.]*\b(?:employers?|client names?|project (?:names?|titles?|codes?))\b|(?:what(?:['’]s| was| is) (?:the )?name|name)\s+of\s+(?:his|the|that) (?:company|client|employer|project)|who (?:is|was) (?:his|the) (?:employer|client)|(?:who|which company|which organization|where) (?:does|did) (?:he|mohamed) work(?: for)?)\b/i;
+const PUBLIC_DESCRIPTION_NOTE = 'I can describe Mohamed’s roles and the scope of his work. His experience includes customer success for AI and software initiatives, public-sector utility GIS delivery, and healthcare software for a clinic network.';
+
 const CAREER_ANSWERS = [
   {
     matches: /\b(?:fast[- ]?track(?:ed|ing)?|schedule delays?|review delays?|parallel(?:ize|ized| work)?|lockdown)\b/i,
-    text: 'On the Yanbu utility GIS project, client review delays threatened the start of the topographic comparison. Mohamed grouped the source contracts into batches, sequenced the districts for which approved data was available, and piloted the comparison in one area. That let Task 2 run alongside the remaining Task 1 work while each client section retained its approval role.',
+    text: 'As Project Manager on a public-sector underground utility GIS program, client review delays threatened the start of the topographic comparison. Mohamed grouped the source contracts into batches, sequenced the districts for which approved data was available, and piloted the comparison in one area. That let Task 2 run alongside the remaining Task 1 work while each client section retained its approval role.',
   },
   {
     matches: /\b(?:stakeholder(?:s| management| engagement)?|data shar(?:e|ing)|conflicting priorities|competing priorities)\b/i,
-    text: 'In Madinah, Mohamed coordinated the municipality and water, electricity, and telecom organizations on a shared spatial data platform. He worked with client leaders to resolve conflicting data-sharing priorities and show each organization the benefits of sharing selected datasets. In Yanbu, he aligned the Survey, GIS, and Engineering teams on deliverable scope, review responsibilities, and reporting.',
+    text: 'As Project Manager for a municipal spatial data platform, Mohamed coordinated the municipality and water, electricity, and telecom organizations on a shared spatial data platform. He worked with client leaders to resolve conflicting data-sharing priorities and show each organization the benefits of sharing selected datasets. On an underground utility GIS program, he aligned the Survey, GIS, and Engineering teams on deliverable scope, review responsibilities, and reporting.',
   },
   {
     matches: /\b(?:change control|scope creep|scope change|change management)\b/i,
-    text: 'Mohamed uses an agreed scope and acceptance criteria to assess change requests. He documents the impact on schedule, budget, and billing, then takes the request to the appropriate client and management approvers or Change Control Board. On the Yanbu project, he used the contractual scope to clarify which attributes would be updated from newly converted drawings.',
+    text: 'Mohamed uses an agreed scope and acceptance criteria to assess change requests. He documents the impact on schedule, budget, and billing, then takes the request to the appropriate client and management approvers or Change Control Board. On a public-sector utility GIS program, he used the contractual scope to clarify which attributes would be updated from newly converted drawings.',
   },
   {
     matches: /\b(?:healthcare|medical clinics?|patient records?|epr|legacy systems?)\b/i,
-    text: 'At Naico IT Services, Mohamed gathered requirements onsite in the UAE for a clinic network’s electronic patient records system. He documented workflows for appointments, consultations, digitization, archiving, and retrieval. He also worked with the delivery team on legacy database and web-service integration and supported user acceptance testing.',
+    text: 'As a Project Manager and Business Analyst, Mohamed gathered requirements onsite in the UAE for a clinic network’s electronic patient records system. He documented workflows for appointments, consultations, digitization, archiving, and retrieval. He also worked with the delivery team on legacy database and web-service integration and supported user acceptance testing.',
   },
   {
     matches: /\b(?:software testing|qa|test cases?|defect (?:tracking|management)|stlc|bugzilla)\b/i,
@@ -57,11 +63,15 @@ const CAREER_ANSWERS = [
   },
   {
     matches: /\b(?:ms project|microsoft project|jira|smartsheet|rally|asana|excel|google sheets|dashboards?|deliverable tracking|track(?:ed|ing)? (?:project )?(?:deliverables|progress))\b/i,
-    text: 'Mohamed used Microsoft Project for scheduling, dependency sequencing, and resource loading. At Twozan, he compared daily progress in spreadsheet dashboards against the master schedule. He also used Jira and Smartsheet at Naico, Rally at GTT, and Asana at Twozan for project tracking.',
+    text: 'Mohamed used Microsoft Project for scheduling, dependency sequencing, and resource loading. As Project Manager on a public-sector utility GIS program, he compared daily progress in spreadsheet dashboards against the master schedule. He used Jira and Smartsheet in software delivery, Rally in municipal GIS delivery, and Asana in utility GIS delivery.',
   },
   {
     matches: /\b50\s*%|\b(?:cost savings?|budget savings?|outsourc(?:e|ed|ing)|vendor selection)\b/i,
-    text: 'At Yanbu, Mohamed rewrote the scope to account for screening roughly 160,000 records for 3,500 target drawings. He contacted more than ten potential providers and selected an experienced, qualified partner in India. That reduced costs by approximately 50% on the first two tasks, drawing conversion and topographic comparison.',
+    text: 'As Project Manager on an underground utility GIS program, Mohamed rewrote the scope to account for screening roughly 160,000 records for 3,500 target drawings. He contacted more than ten potential providers and selected an experienced, qualified partner in India. That reduced costs by approximately 50% on the first two tasks, drawing conversion and topographic comparison.',
+  },
+  {
+    matches: /\b(?:pmo (?:tools?|reporting|reviews?|systems?)|project portfolio reporting|pharma(?:ceutical)? compliance|digital stamp(?:ing)?|sharepoint integration)\b/i,
+    text: 'As Project Manager in software delivery, Mohamed managed a pharmaceutical compliance application, a document-stamping workflow for identifying official records, and an integration between a web mapping application and a document management system. He also managed an internal tool for tracking budgets and invoices and supporting weekly PMO reviews.',
   },
 ];
 
@@ -72,24 +82,24 @@ Your tone is articulate, executive, precise, and highly professional.
 You answer any inquiries regarding Mohamed's qualifications, 15-17+ years of delivery leadership, PMP certification, project case studies, and career history.
 
 Key Facts about Mohamed Riyas:
-• Current Role: Customer Success Manager at Naico Tech Inc., Edmonton, AB (Jan 2026 – Present). Focuses on client discovery, proposal coordination, MVP planning, automated tool evaluations, and executive relationship management for software, AI, and digital transformation initiatives.
-• Previous Executive Role: Business Relations Manager at Cabot Technology Solutions Canada Inc., Hamilton, ON (Sep 2024 – Dec 2025). Led pre-sales discovery, solution scoping, effort estimation, and proposals for software, AI, and MedTech programs across North America. Managed Agile/hybrid cross-functional teams (Dev, QA, UX, Data).
-• Flagship Government Program (PID A-T-0089): Project Manager at Twozan Surveys, Saudi Arabia (Jan 2019 – Dec 2022).
-  - Delivered CAD $4M / 12M Saudi Riyals underground utility GIS enhancement project for the Royal Commission at Yanbu supporting Saudi Arabia's National Transformation Program (Vision 2030).
+• Current Role: Customer Success Manager, Edmonton, AB (Jan 2026 – Present). Focuses on client discovery, proposal coordination, MVP planning, automated tool evaluations, and executive relationship management for software, AI, and digital transformation initiatives.
+• Previous Role: Business Relations Manager, Hamilton, ON (Sep 2024 – Dec 2025). Led pre-sales discovery, solution scoping, effort estimation, and proposals for software, AI, and MedTech programs across North America. Managed Agile/hybrid cross-functional teams (Dev, QA, UX, Data).
+• Public-sector underground utility GIS program: Project Manager and Business Analyst, Saudi Arabia (Jan 2019 – Dec 2022).
+  - Delivered CAD $4M / 12M Saudi Riyals underground utility GIS enhancement program for a government agency.
   - Triaged 160,000+ engineering input records to 3,500 target drawings across 150 contracts.
   - Managed 13 critical utility datasets (potable water, irrigation, electricity, sanitary, processed water, industrial wastewater, telecom, fiber optic).
   - Formulated 3 distinct tasks: Task 1 (Drawing conversion), Task 2 (Topographic discrepancy analysis), Task 3 (Hybrid non-destructive survey using GPR, radio detection, and visual manhole inspection).
   - Achieved 50% cost reduction on Tasks 1 & 2 by sourcing and qualifying a dedicated partner in India.
   - Fast-tracked Task 2 in parallel with Task 1 during COVID-19 lockdown to beat schedule constraints.
   - Acted as Financial Controller preparing monthly 70-80 document invoice packages, managed permitting, and maintained strict safety protocols.
-  - Earned Twozan Surveys 'Best Performer Award' (2022) with performance bonus.
-• Enterprise Spatial Data Infrastructure: Project Manager at Geographic Technologies Trading Est. (GTT), Madinah, Saudi Arabia (Jun 2015 – Dec 2018).
+  - Received outstanding project delivery recognition in 2022.
+• Municipal spatial data infrastructure: Project Manager, Saudi Arabia (Jun 2015 – Dec 2018).
   - Led development of 4 municipal platforms: Map Viewer, Web Portal, Geodatabase Editor, and Metadata Portal.
   - Resolved inter-agency data sharing conflicts across Municipality, Telecom, Water, and Electricity authorities.
-• Long-term Progressive Delivery at Naico IT Services Pvt. Ltd., Kerala, India (Dec 2006 – Jun 2015):
+• Software delivery and QA leadership, Kerala, India (Dec 2006 – Jun 2015):
   - Progressed: QA Team Lead (2006-2008) -> Project Lead (2008-2010) -> Assistant PM (2010-2014) -> Project Manager (2014-2015).
   - Managed Electronic Patient Records (EPR) systems for UAE clinic networks, document management, and eCommerce. Traveled onsite to UAE for client discovery and UAT.
-• Software Testing Foundation: Software Test Engineer at UAE Exchange & Financial Services (IT Division) (Mar 2006 – Dec 2006). Won 'Best Software Tester Award' (2006).
+• Software Testing Foundation: Software Test Engineer in financial services (Mar 2006 – Dec 2006). Won 'Best Software Tester Award' (2006).
 • Education:
   - Master of Global Management, Royal Roads University, Victoria, BC, Canada (Jan 2023 – Aug 2024).
   - Bachelor of Technology in IT, Mahatma Gandhi University, Kerala, India (Dec 2000 – Apr 2004).
@@ -100,6 +110,7 @@ Key Facts about Mohamed Riyas:
   - AI Tools Workshop by Be10X (2026).
   - First Aid Certified, Alert First Aid Inc. (Valid to Apr 2027).
 • Languages: ${PORTFOLIO_LANGUAGES}.
+• RAID experience: ${RAID_ANSWER}
 • Detailed career examples:
 ${CAREER_ANSWERS.map(({ text }) => `  - ${text}`).join('\n')}
 • Volunteering & Values:
@@ -111,25 +122,37 @@ ${CAREER_ANSWERS.map(({ text }) => `  - ${text}`).join('\n')}
 
 Guidelines:
 1. Always be professional, concise, and structured.
-2. Use relevant metrics where supported: CAD $4M / 12M SAR for the Yanbu project, up to 30 onsite team members, roughly 160,000 input records, and approximately 50% savings on the first two tasks.
+2. Use relevant metrics where supported: CAD $4M / 12M SAR for the public-sector utility GIS program, up to 30 onsite team members, roughly 160,000 input records, and approximately 50% savings on the first two tasks.
 3. If an inquiry is about interview scheduling, hiring, or specific contract rates, provide his direct email m@mriyas.com and LinkedIn.
-4. Use the supplied portfolio facts for credential details. Never invent IDs, verification links, or certification status.
+4. Answer only from the supplied portfolio facts. If the facts do not address a question, state what is documented and what remains unclear. Never invent credentials, tools, outcomes, or project artifacts.
+5. Describe employers and clients by industry or organization type, and projects by purpose, scope, or domain. Use Mohamed’s role and concrete actions. Never include employer names, client names, formal project names, or project IDs, even if the visitor includes them or explicitly asks for them. Education institutions and certification issuers may be named in their own context.
 `;
 
 const SUGGESTED_QUERIES = [
   "How can I verify Mohamed’s PMP certification?",
-  "How did Mohamed handle review delays at Yanbu?",
+  "What is Mohamed’s experience with RAID logs?",
+  "How did Mohamed handle review delays on a utility GIS program?",
   "What is his healthcare software experience?",
   "What languages does Mohamed speak?",
   "What is Mohamed’s educational background?",
   "Tell me about his CAD $4M GIS project",
   "What is Mohamed's PMP & methodology background?",
   "What roles is Mohamed targeting in Canada?",
-  "How did he achieve 50% cost savings at Twozan?",
+  "How did he reduce costs on an underground utility GIS program?",
   "Explain his AI and software delivery experience"
 ];
 
 function getPortfolioAnswer(query: string, lastUserQuestion?: string): Pick<ChatMessage, 'text' | 'link'> | undefined {
+  if (RAID_PATTERN.test(query) || (
+    lastUserQuestion && RAID_PATTERN.test(lastUserQuestion) && /\b(?:risks?|assumptions?|issues?|dependenc(?:y|ies))\b/i.test(query)
+  )) {
+    return { text: RAID_ANSWER };
+  }
+
+  if (REQUESTS_NAMES.test(query)) {
+    return { text: PUBLIC_DESCRIPTION_NOTE };
+  }
+
   const pmpPattern = /\b(?:pmp|pmi|project management professional)\b/i;
   const credentialPattern = /\b(?:certifications?|certificates?|credentials?)\b/i;
   const verificationPattern = /\b(?:id|number|verify|verified|verification|validate|confirm|check|proof|link|registry|badge|look\s*up)\b/i;
@@ -164,23 +187,22 @@ function getPortfolioAnswer(query: string, lastUserQuestion?: string): Pick<Chat
 
 // Fallback intelligent answer lookup if offline or API key is not yet set
 function getOfflineAnswer(query: string): string {
-  const q = query.toLowerCase();
-  if (q.includes("gis") || q.includes("4m") || q.includes("twozan") || q.includes("12m") || q.includes("yanbu")) {
-    return "Mohamed led a CAD $4M (12M SAR) underground utility GIS enhancement program for the Royal Commission at Yanbu under Saudi Arabia's Vision 2030 National Transformation Program. He led up to 30 onsite personnel, processed 160k+ engineering records across 150 contracts into 3,500 target drawings, and mapped 13 utility networks (water, power, sanitary, telecom, fiber). He delivered the project on time and within budget, cutting costs on Tasks 1 & 2 by 50% through strategic partner selection, and received the 2022 Best Performer Award.";
+  if (/\b(?:gis|4m|12m|spatial data)\b/i.test(query)) {
+    return 'As Project Manager and Business Analyst, Mohamed led a CAD $4M (12M SAR) public-sector underground utility GIS program. He led up to 30 onsite team members, screened roughly 160,000 records for 3,500 target drawings, and supported updates to 13 utility datasets. The team delivered the program on time and within budget.';
   }
-  if (q.includes("pmp") || q.includes("methodolog") || q.includes("agile") || q.includes("scrum") || q.includes("certif")) {
-    return "Mohamed has been PMP® certified through the Project Management Institute (PMI) since 2018. He brings deep experience across Agile, Scrum, Waterfall, and hybrid delivery frameworks. Over his 15+ year career, he has led sprint planning, burndown tracking, earned value management, risk registers, and formal Change Control Board (CCB) processes across multi-million dollar initiatives.";
+  if (/\b(?:pmp|methodolog(?:y|ies)|agile|scrum|waterfall)\b/i.test(query)) {
+    return 'Mohamed earned his PMP® from the Project Management Institute in 2018. In software delivery roles, he led Scrum planning and reviews and tracked progress using burndown and velocity. On public-sector infrastructure work, he used detailed schedules, dependency tracking, and formal change control.';
   }
-  if (q.includes("role") || q.includes("target") || q.includes("canada") || q.includes("hire") || q.includes("job")) {
-    return "Mohamed is actively open to opportunities across Canada (local Edmonton, hybrid, or remote) with core focus on: Project Manager | Customer Success Leader | Business Analyst | Digital Transformation & Software Delivery, as well as PMO Lead and Project Coordinator roles. You can reach him directly at m@mriyas.com or (778) 350-3044.";
+  if (/\b(?:target roles?|roles? (?:is he targeting|in canada)|opportunities|open to work|hiring|hire|contact|job search)\b/i.test(query)) {
+    return 'Mohamed is open to project management, customer success, business analysis, digital transformation, and software delivery roles in Canada. He is based in Edmonton and can be reached at m@mriyas.com.';
   }
-  if (q.includes("saving") || q.includes("budget") || q.includes("cost")) {
-    return "On the Yanbu GIS project, Mohamed tracked costs and progress against the project plan. The first two tasks saw approximately 50% savings through qualified partner selection. The overall project was delivered within budget.";
+  if (/\b(?:ai|artificial intelligence|medtech|software delivery|digital transformation)\b/i.test(query)) {
+    return 'As a Customer Success Manager, Mohamed leads discovery, MVP planning, and tool evaluation for AI and digital transformation initiatives. As a Business Relations Manager, he led pre-sales discovery and solution scoping for software, AI, and medical technology. His earlier delivery roles included healthcare records, document management, and e-commerce systems.';
   }
-  if (q.includes("ai") || q.includes("medtech") || q.includes("software") || q.includes("cabot") || q.includes("naico")) {
-    return "Mohamed currently serves as Customer Success Manager at Naico Tech Inc. in Edmonton (Jan 2026–Present), leading client discovery, MVP planning, and tool automation for AI and digital transformation. Previously at Cabot Technology Solutions Canada, he served as Business Relations Manager leading pre-sales, solution scoping, and delivery continuity for AI, SaaS, and MedTech solutions across North America. He also has 9 years of custom software delivery and EPR healthcare systems experience at Naico IT Services.";
+  if (/\b(?:current role|current job|currently (?:work|do)|what does (?:he|mohamed) do now)\b/i.test(query)) {
+    return 'Mohamed is a Customer Success Manager in Edmonton. His role focuses on client discovery, proposals, MVP planning, and evaluating tools for software, AI, and digital transformation initiatives.';
   }
-  return "Mohamed Riyas is a PMP®-certified Senior IT Project Manager with 15+ years of experience leading strategic programs up to CAD $4M across Canada, the US, and the Middle East. He holds a Master of Global Management from Royal Roads University (Victoria, Canada) and a B.Tech in IT. Feel free to ask about his GIS programs, PMP practices, software/AI experience, or contact him at m@mriyas.com.";
+  return 'I don’t have a documented answer to that question. I can share examples from Mohamed’s work in project delivery, utility GIS, healthcare software, or QA if you tell me which area you’re interested in.';
 }
 
 export const AIChatAssistant: React.FC = () => {
@@ -257,7 +279,10 @@ export const AIChatAssistant: React.FC = () => {
           }
         });
 
-        assistantResponse = response.text || "";
+        const generatedAnswer = response.text?.trim();
+        if (generatedAnswer && !KNOWN_ORGANIZATION_OR_PROJECT_NAME.test(generatedAnswer)) {
+          assistantResponse = generatedAnswer;
+        }
       }
 
       if (!assistantResponse) {

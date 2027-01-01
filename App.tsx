@@ -790,7 +790,7 @@ const Footer = () => {
 
         <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] text-gray-500 font-semibold tracking-wider">
           <p>
-            © 2026 Mohamed Riyas. All credentials verified. PMP® is a registered mark of Project Management Institute, Inc.
+            © 2027 Mohamed Riyas. All credentials verified. PMP® is a registered mark of Project Management Institute, Inc.
           </p>
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-lime-400" />
