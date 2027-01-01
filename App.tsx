@@ -40,20 +40,20 @@ const Header = () => {
 
   return (
     <header className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${isScrolled ? 'bg-black/95 backdrop-blur-xl py-3 border-b border-white/10 shadow-2xl' : 'bg-black/80 backdrop-blur-md py-4 border-b border-white/5'}`}>
-      <div className="container mx-auto px-6">
-        <div className="flex justify-between items-center">
+      <div className="container mx-auto px-4 sm:px-6">
+        <div className="flex items-center justify-between gap-3 lg:gap-4">
           {/* Brand with PMP Logo next to name at top and designated roles */}
-          <a href="#" className="flex items-center gap-3.5 group">
-            <div className="text-2xl font-black tracking-tighter text-white">
+          <a href="#" className="group flex min-w-0 items-center gap-2 sm:gap-3.5">
+            <div className="shrink-0 text-2xl font-black tracking-tighter text-white">
               MR<span className="text-lime-400">.</span>
             </div>
-            <div className="h-8 w-px bg-white/20 hidden sm:block" />
-            <div className="flex flex-col justify-center">
+            <div className="hidden h-8 w-px shrink-0 bg-white/20 sm:block" />
+            <div className="flex min-w-0 flex-col justify-center">
               <div className="flex items-center gap-2">
-                <span className="text-sm font-black uppercase tracking-widest text-white group-hover:text-lime-400 transition-colors">
-                  Mohamed Riyas
+                <span className="min-w-0 text-xs font-black uppercase leading-tight tracking-wide text-white transition-colors group-hover:text-lime-400 sm:text-sm sm:tracking-widest">
+                  Mohamed Riyas Alavakkattu Mohammed
                 </span>
-                <div className="relative flex items-center">
+                <div className="relative flex shrink-0 items-center">
                   <PmpLogo size={22} showGlow className="group-hover:scale-110 transition-transform duration-300" />
                 </div>
               </div>
@@ -77,7 +77,7 @@ const Header = () => {
           <div className="flex items-center gap-3 shrink-0">
             <a 
               href="#contact" 
-              className="bg-white text-black px-5 py-2 rounded-full text-[10px] font-black uppercase tracking-widest hover:bg-lime-400 transition-all duration-300 shadow-md hover:shadow-lime-400/20"
+              className="bg-white text-black px-3 py-2 sm:px-5 rounded-full text-[10px] font-black uppercase tracking-widest hover:bg-lime-400 transition-all duration-300 shadow-md hover:shadow-lime-400/20"
             >
               Connect
             </a>
@@ -126,11 +126,8 @@ const Hero = () => {
             
             {/* Main Name Heading with PMP Logo directly next to name */}
             <div className="flex items-center gap-6 sm:gap-8 mb-8 flex-wrap">
-              <h1 className="text-6xl sm:text-7xl md:text-[100px] lg:text-[105px] font-black leading-[0.88] tracking-tighter animate-in fade-in slide-in-from-left-4 duration-700 delay-100">
-                MOHAMED <br /> 
-                <span className="text-transparent border-text stroke-white" style={{ WebkitTextStroke: '1px rgba(255,255,255,0.35)' }}>
-                  RIYAS
-                </span>
+              <h1 className="text-[clamp(2.75rem,11.25vw,3.75rem)] sm:text-7xl md:text-[100px] lg:text-[105px] font-black leading-[0.88] tracking-tighter animate-in fade-in slide-in-from-left-4 duration-700 delay-100">
+                MOHAMED
               </h1>
 
               {/* PMP Logo next to name at the top */}
