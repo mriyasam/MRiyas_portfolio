@@ -473,8 +473,9 @@ export const AIChatAssistant: React.FC = () => {
 
           {/* Input Area */}
           <div className="p-3 bg-zinc-900 border-t border-white/10 flex items-center gap-2">
-            <input 
-              type="text" 
+            <input
+              type="text"
+              autoFocus
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleSend()}
